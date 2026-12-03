@@ -1,4 +1,4 @@
-"""Serve lerobot/pi0_base over HTTP for one SO-101 camera and six joints.
+"""Serve the fine-tuned Pi0 over HTTP for one SO-101 camera and six joints.
 
 The checkpoint's own cameras are base/left-wrist/right-wrist and its action
 width is 32. This process maps the single front image onto the base camera,
@@ -24,7 +24,7 @@ from lerobot.policies.pi0.modeling_pi0 import PI0Policy
 from lerobot.policies.pi0.processor_pi0 import make_pi0_pre_post_processors
 
 DATASET_REPO = "sumedhakethini/so101-vaseline-pi0"
-MODEL_ID = "lerobot/pi0_base"
+MODEL_ID = "sumedhakethini/pi0-vaseline-fast"
 TASK = "Pick up the Vaseline and place it on the book"
 JOINTS = (
     "shoulder_pan.pos",

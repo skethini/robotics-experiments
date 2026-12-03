@@ -22,11 +22,11 @@ exec /lerobot/.venv/bin/python /tmp/pi0_base_server.py
 job = api.run_job(
     image="huggingface/lerobot-gpu:latest",
     command=["bash", "-lc", script],
-    flavor="a100-large",
+    flavor="l4x1",
     secrets={"HF_TOKEN": get_token()},
-    timeout="2h",
+    timeout="1h",
     expose=[8000],
 )
 print(job.id)
 print(getattr(job, "url", None))
-print(job.status)
+print(job.status.stage)

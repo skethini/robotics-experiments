@@ -72,7 +72,7 @@ def main() -> None:
         SO101FollowerConfig(
             port="/dev/tty.usbmodemFOLLOWER",
             id="my_follower_arm",
-            max_relative_target=5.0,
+            max_relative_target=15.0,
             cameras={
                 "front": OpenCVCameraConfig(
                     index_or_path=0,

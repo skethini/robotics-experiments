@@ -1,0 +1,5 @@
+# Extra packages used by the dashboard. LeRobot 0.7.0, OpenCV, and NumPy
+# are already installed in ~/.venv.
+fastapi
+uvicorn
+placo
