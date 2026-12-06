@@ -1,0 +1,2 @@
+google-deepmind/mujoco_menagerie robotstudio_so101 at commit 526cc497b73413ecd990200b926be9357c6e6b26 (Apache-2.0, see LICENSE).
+so101.xml is unmodified. Only the meshes it references are copied.

@@ -1,0 +1,17 @@
+{
+  "offset_deg": {
+    "shoulder_pan": -1.6263736263736264,
+    "shoulder_lift": 2.2857142857142856,
+    "elbow_flex": 6.065934065934066,
+    "wrist_flex": 9.362637362637363,
+    "wrist_roll": 7.868131868131868
+  },
+  "sign": {
+    "shoulder_pan": 1,
+    "shoulder_lift": 1,
+    "elbow_flex": 1,
+    "wrist_flex": 1,
+    "wrist_roll": 1
+  },
+  "note": "Copied from so101_dashboard/joint_zero.json. Checked against the training data: at the moment the gripper closes on the jar, these offsets put the fixed jaw's tip within about 1 cm of the mat in 35 of 39 demos."
+}
