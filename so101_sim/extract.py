@@ -38,7 +38,9 @@ FPS = 30
 # far, right and near corners of the top cover. The fourth is under the arm and is completed
 # as a parallelogram on the table.
 BOOK_CORNERS_EP40 = [[850, 167], [1100, 301], [959, 447]]
-BOOK_THICKNESS_M = 0.022
+# "Radically Happy: A User's Guide to the Mind", hardcover (6.2 x 8.3 x 0.87 in); its thickness
+# matches what the frames show. The 2019 paperback would be 0.203 x 0.153 x 0.016.
+BOOK_SIZE_M = (0.211, 0.157, 0.022)
 JAR_HEIGHT_M = 0.026
 
 
@@ -140,14 +142,23 @@ def grasp_frame(gripper: np.ndarray) -> int | None:
 
 # ------------------------------------------------------------------------------ geometry
 def book_pose_from_corners(camera: CameraParams, corners_px) -> tuple[list[float], list[float]]:
-    """Centre (x, y), yaw and size of the book from three visible top-cover corners."""
-    far, right, near = unproject_to_plane(camera, np.array(corners_px, float), BOOK_THICKNESS_M)[:, :2]
+    """Centre (x, y) and yaw of the book from three visible top-cover corners (far, right, near).
+
+    The size is the book's published size (BOOK_SIZE_M), not the one measured in the image: on
+    the table plane a few pixels of corner error is a centimetre or more.
+    """
+    far, right, near = unproject_to_plane(camera, np.array(corners_px, float), BOOK_SIZE_M[2])[:, :2]
     long_edge = right - far
     short_edge = near - right
-    centre = far + (long_edge + short_edge) / 2
     yaw = float(np.arctan2(long_edge[1], long_edge[0]))
-    size = [float(np.linalg.norm(long_edge)), float(np.linalg.norm(short_edge)), BOOK_THICKNESS_M]
-    return [float(centre[0]), float(centre[1]), yaw], size
+    rot = np.array([[np.cos(yaw), -np.sin(yaw)], [np.sin(yaw), np.cos(yaw)]])
+    half_l, half_s = BOOK_SIZE_M[0] / 2, BOOK_SIZE_M[1] / 2
+    # The three corners in the book's own frame, then the centre that best places them.
+    local = np.array([[-half_l, -half_s], [half_l, -half_s], [half_l, half_s]])
+    if np.cross(np.append(long_edge, 0), np.append(short_edge, 0))[2] < 0:
+        local[:, 1] *= -1
+    centre = np.mean(np.array([far, right, near]) - local @ rot.T, axis=0)
+    return [float(centre[0]), float(centre[1]), yaw], [float(v) for v in BOOK_SIZE_M]
 
 
 # ---------------------------------------------------------------------------------- CLI

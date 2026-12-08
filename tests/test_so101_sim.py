@@ -149,5 +149,39 @@ class EvaluateTest(unittest.TestCase):
         self.assertEqual(Randomization(0, False, 0, 0, 0, 0, 0, 0, 0).image_shift_px, 0)
 
 
+class ScriptedTest(unittest.TestCase):
+    """The scripted demo controller on the real scene assets (no rendering)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from so101_sim.scripted import ScriptedPolicy
+
+        cls.env = VaselineEnv(render=False)
+        cls.policy = ScriptedPolicy(cls.env)
+
+    def run_seed(self, seed):
+        self.env.reset(seed)
+        self.policy.reset()
+        actions = []
+        while not self.policy.done and self.env.steps < 1200:
+            actions.append(self.policy.next_action())
+            self.env.step(actions[-1])
+        return np.array(actions)
+
+    def test_ik_reaches_point(self):
+        target = np.array([0.27, 0.04, 0.02])
+        nominal = np.array(self.policy.poses["grasps"][0]["state"], float)
+        joints = self.policy.ik.solve(target, nominal)
+        self.assertLess(np.linalg.norm(self.policy.ik.midpoint(joints) - target), 0.002)
+        self.assertAlmostEqual(joints[4], nominal[4])  # wrist roll kept
+
+    def test_scripted_episode_places_tin(self):
+        self.run_seed(0)
+        self.assertEqual(self.env.outcome(), "success")
+
+    def test_same_seed_same_demo(self):
+        np.testing.assert_allclose(self.run_seed(3), self.run_seed(3))
+
+
 if __name__ == "__main__":
     unittest.main()
