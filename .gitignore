@@ -10,3 +10,26 @@ venv/
 node_modules/
 *.tsbuildinfo
 so101_dashboard/joint_zero.json
+
+# Private: this robot's ports, home photos and recorded demos
+robot_ports.json
+so101_sim/assets/demo_poses.json
+so101_sim/assets/ramp/demo_poses.json
+so101_sim/assets/ramp/demo_tracks.npz
+so101_sim/assets/task_distribution.json
+so101_sim/assets/plate.png
+so101_sim/assets/plate_raw.png
+so101_sim/assets/ramp/plate.png
+so101_sim/assets/ramp/mat_tile.png
+so101_sim/assets/ramp/ramp_top_back.png
+so101_sim/assets/ramp/ramp_top_front.png
+so101_camera/front_reference.png
+so101_sim/assets/book_cover.png
+
+# Logs and model weights
+MUJOCO_LOG.TXT
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx

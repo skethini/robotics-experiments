@@ -14,6 +14,7 @@ import re
 import time
 
 from lerobot.robots.so_follower import SO101Follower, SO101FollowerConfig
+from so101_ports import FOLLOWER_PORT
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--reads", type=int, default=300)
@@ -21,7 +22,7 @@ parser.add_argument("--torque", action="store_true", help="Hold the arm with tor
 parser.add_argument("--sweep", type=float, metavar="DEG", help="Also move each joint slowly +-DEG under torque (try 8)")
 parser.add_argument("--no-gripper", action="store_true", help="Test with motor 6 (gripper) unplugged")
 parser.add_argument("--skip", nargs="+", default=[], metavar="JOINT", help="Joints whose motors are unplugged, e.g. --skip gripper wrist_roll")
-parser.add_argument("--port", default="/dev/tty.usbmodemFOLLOWER")
+parser.add_argument("--port", default=FOLLOWER_PORT)
 args = parser.parse_args()
 
 robot = SO101Follower(SO101FollowerConfig(port=args.port, id="my_follower_arm"))

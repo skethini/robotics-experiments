@@ -15,7 +15,7 @@ exec lerobot-rollout \
   --fps=30 \
   --policy.path=outputs/train/act_vaseline/checkpoints/005000/pretrained_model \
   --robot.type=so101_follower \
-  --robot.port=/dev/tty.usbmodemFOLLOWER \
+  --robot.port="$(python -m so101_ports follower)" \
   --robot.id=my_follower_arm \
   --robot.cameras="{ front: {type: opencv, index_or_path: 0, width: 1280, height: 720, fps: 30, rotation: 180}}" \
   --task="Pick up the Vaseline and place it on the book"

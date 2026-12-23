@@ -25,6 +25,7 @@ from pydantic import BaseModel
 from so101_camera import CROP, crop_front
 from so101_dashboard.controller import DashboardController
 from so101_dashboard.kinematics import ROBOT_DIR
+from so101_ports import FOLLOWER_PORT
 
 LOGGER = logging.getLogger("so101_dashboard")
 STATIC_DIR = ROBOT_DIR.parent / "static"
@@ -60,7 +61,7 @@ def robot_process_main(command_queue: Queue, result_queue: Queue, state_queue: Q
     from so101_dashboard.limits import default_calibration_path
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    port = os.environ.get("SO101_PORT", "/dev/tty.usbmodemFOLLOWER")
+    port = os.environ.get("SO101_PORT", FOLLOWER_PORT)
     robot_id = os.environ.get("SO101_ID", "my_follower_arm")
     controller = DashboardController(SO101Arm(port, robot_id), default_calibration_path(robot_id))
     if autoconnect:

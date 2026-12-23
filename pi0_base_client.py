@@ -22,6 +22,7 @@ import torch
 from lerobot.cameras.configs import Cv2Rotation
 from lerobot.cameras.opencv.configuration_opencv import OpenCVCameraConfig
 from lerobot.robots.so_follower import SO101Follower, SO101FollowerConfig
+from so101_ports import FOLLOWER_PORT
 
 JOINTS = (
     "shoulder_pan.pos",
@@ -106,7 +107,7 @@ def main() -> None:
     token = _token()
     robot = SO101Follower(
         SO101FollowerConfig(
-            port="/dev/tty.usbmodemFOLLOWER",
+            port=FOLLOWER_PORT,
             id="my_follower_arm",
             max_relative_target=15.0,
             cameras={

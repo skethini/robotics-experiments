@@ -17,11 +17,11 @@ exec > >(tee -a "$LOG") 2>&1
 
 lerobot-record \
   --robot.type=so101_follower \
-  --robot.port=/dev/tty.usbmodemFOLLOWER \
+  --robot.port="$(python -m so101_ports follower)" \
   --robot.id=my_follower_arm \
   --robot.cameras="{ front: {type: opencv, index_or_path: 0, width: 1280, height: 720, fps: 30, rotation: 180}}" \
   --teleop.type=so101_leader \
-  --teleop.port=/dev/tty.usbmodemLEADER \
+  --teleop.port="$(python -m so101_ports leader)" \
   --teleop.id=my_awesome_leader_arm \
   --dataset.repo_id=local/so101-pick-place-corrected-v2 \
   --dataset.root=$HOME/.cache/huggingface/lerobot/local/so101-pick-place-corrected-v2 \

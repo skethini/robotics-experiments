@@ -24,6 +24,7 @@ import torch
 from lerobot.cameras.configs import Cv2Rotation
 from lerobot.cameras.opencv.configuration_opencv import OpenCVCameraConfig
 from lerobot.robots.so_follower import SO101Follower, SO101FollowerConfig
+from so101_ports import FOLLOWER_PORT
 
 MODEL = "claude-fable-5-2"
 TASK = "Pick up the pink Vaseline tub and place it on the blue book"
@@ -246,7 +247,7 @@ def main() -> None:
     client = _client()
     robot = SO101Follower(
         SO101FollowerConfig(
-            port="/dev/tty.usbmodemFOLLOWER",
+            port=FOLLOWER_PORT,
             id="my_follower_arm",
             max_relative_target=STEP_LIMIT,
             cameras={

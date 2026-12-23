@@ -28,6 +28,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+from so101_ports import FOLLOWER_PORT
 
 JOINTS = (
     "shoulder_pan.pos",
@@ -151,7 +152,7 @@ def main() -> None:
 
     robot = SO101Follower(
         SO101FollowerConfig(
-            port="/dev/tty.usbmodemFOLLOWER",
+            port=FOLLOWER_PORT,
             id="my_follower_arm",
             max_relative_target=15.0,
             cameras={"front": OpenCVCameraConfig(index_or_path=0, fps=30, width=1280, height=720,

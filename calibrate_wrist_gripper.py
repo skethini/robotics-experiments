@@ -7,10 +7,11 @@ import time
 
 from lerobot.motors import MotorCalibration
 from lerobot.robots.so_follower import SO101Follower, SO101FollowerConfig
+from so101_ports import FOLLOWER_PORT
 
 JOINTS = ["wrist_roll", "gripper"]
 
-robot = SO101Follower(SO101FollowerConfig(port="/dev/tty.usbmodemFOLLOWER", id="my_follower_arm"))
+robot = SO101Follower(SO101FollowerConfig(port=FOLLOWER_PORT, id="my_follower_arm"))
 bus = robot.bus
 backup = robot.calibration_fpath.with_name(f"my_follower_arm.backup-{time.strftime('%Y%m%d-%H%M%S')}.json")
 shutil.copy(robot.calibration_fpath, backup)

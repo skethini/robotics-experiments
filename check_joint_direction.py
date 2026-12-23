@@ -13,6 +13,7 @@ Lay the arm down so it rests without being held, with the gripper free to turn.
 """
 import argparse
 import time
+from so101_ports import FOLLOWER_PORT
 
 JOINTS = ("shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper")
 STEP_DEG = 5.0
@@ -65,7 +66,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("joint", nargs="?", default="wrist_roll", choices=JOINTS)
     parser.add_argument("--torque", type=int, default=300, help="Out of 1000")
-    parser.add_argument("--port", default="/dev/tty.usbmodemFOLLOWER")
+    parser.add_argument("--port", default=FOLLOWER_PORT)
     args = parser.parse_args()
     bus = SO101Follower(SO101FollowerConfig(port=args.port, id="my_follower_arm")).bus
     bus.connect()

@@ -21,9 +21,8 @@ from lerobot.teleoperators.so_leader import SO101Leader, SO101LeaderConfig
 
 from motor_turns import clear_turn_counts
 from so101_camera import FrontCropCameraConfig, WristCameraConfig
+from so101_ports import FOLLOWER_PORT, LEADER_PORT
 
-FOLLOWER_PORT = "/dev/tty.usbmodemFOLLOWER"
-LEADER_PORT = "/dev/tty.usbmodemLEADER"
 HEIGHT = 540
 WARN_GAP_DEG = 25.0
 

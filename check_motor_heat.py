@@ -13,6 +13,7 @@ import math
 import time
 
 from lerobot.robots.so_follower import SO101Follower, SO101FollowerConfig
+from so101_ports import FOLLOWER_PORT
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--minutes", type=float, default=3.0, help="Length of each phase")
@@ -21,7 +22,7 @@ parser.add_argument("--max-temp", type=int, default=55, help="Stop if any motor 
 parser.add_argument("--skip", nargs="+", default=[], metavar="JOINT", help="Unplugged motors, e.g. --skip gripper")
 parser.add_argument("--skip-rest", action="store_true", help="Go straight to the hold and move phases")
 parser.add_argument("--skip-hold", action="store_true", help="Do not run the hold phase")
-parser.add_argument("--port", default="/dev/tty.usbmodemFOLLOWER")
+parser.add_argument("--port", default=FOLLOWER_PORT)
 args = parser.parse_args()
 
 robot = SO101Follower(SO101FollowerConfig(port=args.port, id="my_follower_arm"))

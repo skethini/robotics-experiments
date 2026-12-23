@@ -48,6 +48,7 @@ from so101_dashboard.limits import default_calibration_path, effective_limits
 from so101_sim.joints import ARM_JOINTS, JOINTS, JointMap
 from so101_sim.scene import build_model
 from so101_sim.scripted import jaw_midpoint
+from so101_ports import FOLLOWER_PORT
 
 MODEL = "gpt-6.3-astra"
 URL = "https://api.openai.com/v1/responses"
@@ -61,7 +62,7 @@ SIM_TASK = (f"Pick up the Vaseline ({TIN}) and place it on top of the book. "
 ROOT = Path(__file__).resolve().parent
 ZERO_PATH = ROOT / "astra_joint_zero.json"
 CAMERA_PATH = ROOT / "astra_calibration.json"
-PORT = "/dev/tty.usbmodemFOLLOWER"
+PORT = FOLLOWER_PORT
 
 HZ = 30
 MAX_WAYPOINTS = 4
