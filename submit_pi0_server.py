@@ -1,4 +1,21 @@
+"""Start pi0_base_server.py on an HF Jobs GPU and print its job id and URL.
+
+    python submit_pi0_server.py                                    # pi0-vaseline-fast
+    python submit_pi0_server.py --model sumedhakethini/pi0-vaseline-cotrain \
+        --stats-dataset sumedhakethini/so101-vaseline-real-sim --timeout 3h
+"""
+
+import argparse
+
 from huggingface_hub import HfApi, get_token
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--model", default="sumedhakethini/pi0-vaseline-fast")
+parser.add_argument("--stats-dataset", default="sumedhakethini/so101-vaseline-pi0",
+                    help="Dataset the model was trained on; its action stats unnormalize the output")
+parser.add_argument("--timeout", default="1h")
+parser.add_argument("--flavor", default="l4x1")
+args = parser.parse_args()
 
 api = HfApi()
 api.create_repo("sumedhakethini/pi0-base-http", repo_type="model", private=True, exist_ok=True)
@@ -22,9 +39,10 @@ exec /lerobot/.venv/bin/python /tmp/pi0_base_server.py
 job = api.run_job(
     image="huggingface/lerobot-gpu:latest",
     command=["bash", "-lc", script],
-    flavor="l4x1",
+    env={"PI0_MODEL_ID": args.model, "PI0_STATS_DATASET": args.stats_dataset},
+    flavor=args.flavor,
     secrets={"HF_TOKEN": get_token()},
-    timeout="1h",
+    timeout=args.timeout,
     expose=[8000],
 )
 print(job.id)

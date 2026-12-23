@@ -15,7 +15,7 @@ Coordinate frames, all in meters:
 - The controlled end effector is ``gripper_frame_link``. It is fixed to
   ``gripper_link`` by about (−7.9, −0.2, −98.1) mm and a 180° pitch. XYZ
   commands translate that origin and keep the orientation measured at the keypress.
-- The camera image is rotated 180° for display. There is no camera-to-base
+- The camera image is cropped for display. There is no camera-to-base
   calibration, so commands are not camera-relative.
 
 Motor degrees are the calibrated encoder reading about the middle of each joint

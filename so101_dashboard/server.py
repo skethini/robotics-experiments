@@ -22,6 +22,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from so101_camera import CROP, crop_front
 from so101_dashboard.controller import DashboardController
 from so101_dashboard.kinematics import ROBOT_DIR
 
@@ -29,9 +30,6 @@ LOGGER = logging.getLogger("so101_dashboard")
 STATIC_DIR = ROBOT_DIR.parent / "static"
 HOST = "127.0.0.1"
 PORT = 8765
-CAMERA_INDEX = 0
-CAMERA_WIDTH = 1280
-CAMERA_HEIGHT = 720
 
 
 class ModeRequest(BaseModel):
@@ -263,9 +261,9 @@ def _state_loop(hub: DashboardHub, stop: threading.Event) -> None:
 
 
 def _camera_loop(hub: DashboardHub, stop: threading.Event) -> None:
-    capture = cv2.VideoCapture(CAMERA_INDEX)
-    capture.set(cv2.CAP_PROP_FRAME_WIDTH, CAMERA_WIDTH)
-    capture.set(cv2.CAP_PROP_FRAME_HEIGHT, CAMERA_HEIGHT)
+    capture = cv2.VideoCapture(CROP["front_index"])
+    capture.set(cv2.CAP_PROP_FRAME_WIDTH, CROP["capture_width"])
+    capture.set(cv2.CAP_PROP_FRAME_HEIGHT, CROP["capture_height"])
     if not capture.isOpened():
         with hub.lock:
             hub.camera = {
@@ -273,7 +271,7 @@ def _camera_loop(hub: DashboardHub, stop: threading.Event) -> None:
                 "fps": 0.0,
                 "latency_ms": None,
                 "seq": 0,
-                "error": "Camera index 0 did not open.",
+                "error": f"Camera index {CROP['front_index']} did not open.",
             }
         return
     window_start = time.perf_counter()
@@ -283,19 +281,24 @@ def _camera_loop(hub: DashboardHub, stop: threading.Event) -> None:
     while not stop.is_set():
         started = time.perf_counter()
         ok, frame = capture.read()
-        if not ok or frame is None:
+        error = None if ok and frame is not None else "The camera stopped returning frames."
+        if error is None:
+            try:
+                frame = crop_front(frame)
+            except ValueError as exc:
+                error = str(exc)
+        if error is not None:
             with hub.lock:
                 hub.camera = {
                     "connected": False,
                     "fps": 0.0,
                     "latency_ms": None,
                     "seq": sequence,
-                    "error": "The camera stopped returning frames.",
+                    "error": error,
                 }
             time.sleep(0.2)
             continue
-        rotated = cv2.rotate(frame, cv2.ROTATE_180)
-        encoded, buffer = cv2.imencode(".jpg", rotated, [int(cv2.IMWRITE_JPEG_QUALITY), 70])
+        encoded, buffer = cv2.imencode(".jpg", frame, [int(cv2.IMWRITE_JPEG_QUALITY), 70])
         if not encoded:
             continue
         latency_ms = (time.perf_counter() - started) * 1000.0
@@ -312,8 +315,8 @@ def _camera_loop(hub: DashboardHub, stop: threading.Event) -> None:
                 "connected": True,
                 "fps": round(fps, 1),
                 "latency_ms": round(latency_ms, 1),
-                "width": CAMERA_WIDTH,
-                "height": CAMERA_HEIGHT,
+                "width": CROP["width"],
+                "height": CROP["height"],
                 "seq": sequence,
                 "error": None,
             }

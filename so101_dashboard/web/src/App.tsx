@@ -192,7 +192,7 @@ export function App() {
         <section className="panel">
           <div className="panel-title">
             <h2>Camera</h2>
-            <p>Index 0, 1280×720, rotated 180°.</p>
+            <p>Main camera, cropped to the ramp and arm.</p>
           </div>
           <div className="camera-frame">
             <img ref={imageRef} alt="Wrist or overhead camera" />

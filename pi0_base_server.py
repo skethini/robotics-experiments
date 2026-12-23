@@ -12,6 +12,7 @@ from __future__ import annotations
 import base64
 import io
 import json
+import os
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -23,8 +24,9 @@ from PIL import Image
 from lerobot.policies.pi0.modeling_pi0 import PI0Policy
 from lerobot.policies.pi0.processor_pi0 import make_pi0_pre_post_processors
 
-DATASET_REPO = "sumedhakethini/so101-vaseline-pi0"
-MODEL_ID = "sumedhakethini/pi0-vaseline-fast"
+# Override with PI0_MODEL_ID / PI0_STATS_DATASET; the stats must come from the dataset the model trained on.
+DATASET_REPO = os.environ.get("PI0_STATS_DATASET", "sumedhakethini/so101-vaseline-pi0")
+MODEL_ID = os.environ.get("PI0_MODEL_ID", "sumedhakethini/pi0-vaseline-fast")
 TASK = "Pick up the Vaseline and place it on the book"
 JOINTS = (
     "shoulder_pan.pos",
@@ -115,7 +117,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:  # noqa: N802
         if self.path.split("?", 1)[0] in ("/", "/health"):
-            self._send(200, {"ready": _policy is not None, "task": TASK, "joints": list(JOINTS)})
+            self._send(200, {"ready": _policy is not None, "model": MODEL_ID, "task": TASK, "joints": list(JOINTS)})
             return
         self._send(404, {"error": "not found"})
 

@@ -1,0 +1,13 @@
+{
+ "offset_deg": {
+  "shoulder_pan.pos": -19.3,
+  "shoulder_lift.pos": -1.2,
+  "elbow_flex.pos": -2.4,
+  "wrist_flex.pos": 2.7,
+  "wrist_roll.pos": 0.0,
+  "gripper.pos": 0.0
+ },
+ "meaning": "Demo-calibration reading = current follower reading + offset. The client adds these to the state it sends Pi0 and subtracts them from Pi0's actions.",
+ "how": "Fitted 2026-12-08 by matching the MuJoCo arm (calibrated to the demos) to the real arm's silhouette in logged trials 20261208_182639 and 20261208_194341, with each trial's camera recovered from its table warp. Fitting the two trials alone gave pan -16.5 / -19.9. Shoulder lift, elbow and wrist flex are within a few degrees of zero; wrist roll and gripper cannot be seen in the silhouette and are left at 0.",
+ "why": "The follower was recalibrated on 2026-12-01, after the demos were recorded on 2026-11-29."
+}

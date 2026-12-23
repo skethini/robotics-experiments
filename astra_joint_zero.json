@@ -1,0 +1,31 @@
+{
+  "zero_deg": {
+    "shoulder_pan": -1.73,
+    "shoulder_lift": -0.24,
+    "elbow_flex": 7.31,
+    "wrist_flex": 0.74
+  },
+  "follower_calibration": {
+    "shoulder_pan": [
+      458,
+      823,
+      3525
+    ],
+    "shoulder_lift": [
+      -1705,
+      790,
+      3170
+    ],
+    "elbow_flex": [
+      -1139,
+      956,
+      3158
+    ],
+    "wrist_flex": [
+      -1098,
+      840,
+      3197
+    ]
+  },
+  "how": "so101_dashboard/joint_zero.json (recorded 2026-12-02) converted through the 2026-12-11 and 2026-12-15 follower calibrations (outputs/calibration_backup_*). Shoulder pan's middle moved by exactly 90 degrees between the last two, one screw step of its horn, so its zero stays at the middle of travel. Wrist roll's zero is measured by astra_so101_client.py --calibrate. Lift, elbow and wrist corrected 2026-12-16 together with the camera, from jaw tips marked in 58 saved run pictures (median held-out error about 2 px, was 16)."
+}
